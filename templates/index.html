@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pckonveksi21 - Toko Pakaian Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a1f3a 0%, #242d4a 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        
+        .header-brand,
+        .header-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header-brand img,
+        .header-image img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .header-brand {
+            flex: 0 1 auto;
+            justify-content: flex-start;
+        }
+        
+        .header-brand img {
+            max-width: 220px;
+        }
+        
+        .header-image {
+            flex: 0 1 auto;
+            justify-content: flex-start;
+        }
+        
+        .header-image img {
+            max-width: 220px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+        
+        h1 {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+            font-weight: bold;
+        }
+        
+        .cadangan {
+            font-family: 'Caveat', cursive;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .nav a {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #d4af37 0%, #e8c547 100%);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .nav a:hover {
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #1a1f3a 0%, #242d4a 100%);
+            color: #d4af37;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .stat-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .stat-card .number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .form-section, .orders-section {
+            background: linear-gradient(135deg, #1a1f3a 0%, #242d4a 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .form-section h2, .orders-section h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: 'Playfair Display', serif;
+            background: rgba(10, 14, 39, 0.5);
+            color: #ffffff;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+            background: rgba(10, 14, 39, 0.7);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #d4af37 0%, #e8c547 100%);
+            color: #0a0e27;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        table th {
+            background: linear-gradient(135deg, #d4af37 0%, #e8c547 100%);
+            color: #0a0e27;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: #e8e8e8;
+        }
+        
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status.desain {
+            background: #cfe2ff;
+            color: #084298;
+        }
+        
+        .status.produksi {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status.selesai {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .product-card {
+            background: linear-gradient(135deg, #1a1f3a 0%, #242d4a 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1a1f3a 0%, #242d4a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 3em;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+        
+        .product-price {
+            color: #d4af37;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-desc {
+            color: #ffffff;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .order-item {
+            background: rgba(10, 14, 39, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 4px solid #d4af37;
+        }
+        
+        .order-item strong {
+            color: #ffffff;
+        }
+        
+        .order-item small {
+            color: #e0e0e0;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .row {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="header-brand">
+                    <img src="{{ url_for('static', filename='p pemain cadangan.svg') }}" alt="Pemain Cadangan Logo">
+                </div>
+                <div class="header-image">
+                    <img src="{{ url_for('static', filename='image.png') }}" alt="Pemain Cadangan Hero Image">
+                </div>
+            </div>
+            
+            <div class="nav">
+                <a href="/">🏠 Home</a>
+                <a href="/products">👗 Produk</a>
+                <a href="/orders">📋 Pesanan Saya</a>
+            </div>
+            
+            <div class="stats" id="stats">
+                <div class="stat-card">
+                    <h3>Total Pesanan</h3>
+                    <div class="number" id="total-orders">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <div class="number" id="total-revenue">Rp 0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pesanan Selesai</h3>
+                    <div class="number" id="completed-orders">0</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>📝 Buat Pesanan Baru</h2>
+                
+                <form method="POST" action="/add">
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" name="nama" required placeholder="Masukkan nama Anda">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" required placeholder="Masukkan email Anda">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Nomor Telepon *</label>
+                        <input type="tel" name="telepon" required placeholder="Masukkan nomor telepon">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Jenis Pakaian *</label>
+                        <select name="jenis" required onchange="updateFormFields()">
+                            <option value="">Pilih Jenis Pakaian</option>
+                            <option value="Kaos">Kaos</option>
+                            <option value="Jersey">Jersey</option>
+                            <option value="Jaket">Jaket</option>
+                            <option value="Celana">Celana</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Bahan</label>
+                        <select name="bahan" id="bahan-select">
+                            <option value="">Pilih bahan setelah memilih jenis pakaian</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Detail Ukuran / Jumlah</label>
+                        <textarea name="ukuran_detail" rows="3" placeholder="Contoh: L 5pcs, XL 12pcs, M 3pcs"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Warna *</label>
+                        <input type="text" name="warna" required placeholder="Contoh: Merah, Biru">
+                    </div>
+                    
+                    <div id="jersey-options" style="display: none;">
+                        <div class="row">
+                            <div class="form-group">
+                                <label>Kerah Jersey</label>
+                                <select name="kerah" id="kerah-select">
+                                    <option value="">Pilih Kerah Jersey</option>
+                                    <option value="V-neck">V-neck</option>
+                                    <option value="O-neck">O-neck</option>
+                                    <option value="Polo">Polo</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="penutup-kerah-row" style="display: none;">
+                                <label>Penutup Kerah</label>
+                                <select name="penutup_kerah">
+                                    <option value="">Pilih Penutup</option>
+                                    <option value="Kancing">Kancing</option>
+                                    <option value="Zipper">Zipper</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Jumlah *</label>
+                            <input type="number" name="jumlah" required min="1" placeholder="1" value="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Harga Satuan (Rp) *</label>
+                            <input type="number" name="harga_satuan" required min="0" step="1000" placeholder="0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Catatan Khusus</label>
+                        <textarea name="catatan" rows="4" placeholder="Masukkan catatan atau permintaan khusus untuk pesanan Anda"></textarea>
+                    </div>
+                    
+                    <button type="submit">✅ Buat Pesanan</button>
+                </form>
+            </div>
+            
+            <div class="orders-section">
+                <h2>📦 Pesanan Terbaru</h2>
+                
+                {% if orders %}
+                    {% for order in orders %}
+                        <div class="order-item">
+                            <div style="margin-bottom: 8px;">
+                                <strong>{{ order.nama }}</strong>
+                                <span class="status {{ order.status.lower() }}">{{ order.status }}</span>
+                            </div>
+                            <small style="color: #666;">
+                                🏷️ {{ order.jenis }}<br>
+                                {% if order.ukuran_detail %}
+                                    <small style="color: #999;">Detail Ukuran: {{ order.ukuran_detail }}</small><br>
+                                {% elif order.ukuran %}
+                                    <small style="color: #999;">Ukuran: {{ order.ukuran }}</small><br>
+                                {% endif %}
+                                {% if order.bahan %}
+                                    <small style="color: #999;">Bahan: {{ order.bahan }}</small><br>
+                                {% endif %}
+                                {% if order.kerah %}
+                                    <small style="color: #999;">Kerah: {{ order.kerah }}{% if order.penutup_kerah %} / {{ order.penutup_kerah }}{% endif %}</small><br>
+                                {% endif %}
+                                <small style="color: #999;">Qty: {{ order.jumlah }}</small><br>
+                                💰 Rp {{ "%.0f"|format(order.total_harga or 0) }}<br>
+                                📅 {{ order.tanggal_order[:10] if order.tanggal_order else 'N/A' }}
+                            </small>
+                            <div style="margin-top: 8px;">
+                                <a href="/order/{{ order.id }}" style="color: #667eea; font-size: 0.9em; text-decoration: none;">👁️ Lihat Detail →</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: #999; text-align: center; padding: 20px;">Belum ada pesanan. Mulai buat pesanan baru Anda!</p>
+                {% endif %}
+                
+                <div style="margin-top: 20px;">
+                    <a href="/orders" style="color: white; text-decoration: none;">
+                        <button style="background: #764ba2;">Lihat Semua Pesanan →</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function updateFormFields() {
+            const jenis = document.querySelector('select[name="jenis"]').value;
+            const bahanSelect = document.getElementById('bahan-select');
+            const jerseyOptions = document.getElementById('jersey-options');
+            const penutupRow = document.getElementById('penutup-kerah-row');
+            const kerah = document.getElementById('kerah-select').value;
+
+            let options = '';
+
+            if (jenis === 'Kaos') {
+                options = '<option value="">Pilih Bahan Kaos</option>' +
+                    '<option value="Cotton Combed 30s">Cotton Combed 30s</option>' +
+                    '<option value="Cotton Combed 24s">Cotton Combed 24s</option>';
+                jerseyOptions.style.display = 'none';
+                penutupRow.style.display = 'none';
+            } else if (jenis === 'Jersey') {
+                options = '<option value="">Pilih Bahan Jersey</option>' +
+                    '<option value="Milano">Milano</option>' +
+                    '<option value="Benzema">Benzema</option>' +
+                    '<option value="Emboss">Emboss</option>';
+                jerseyOptions.style.display = 'block';
+                penutupRow.style.display = kerah === 'Polo' ? 'block' : 'none';
+            } else {
+                options = '<option value="">Pilih Bahan</option>' +
+                    '<option value="Standar">Standar</option>';
+                jerseyOptions.style.display = 'none';
+                penutupRow.style.display = 'none';
+            }
+
+            bahanSelect.innerHTML = options;
+        }
+
+        document.querySelector('select[name="jenis"]').addEventListener('change', updateFormFields);
+        document.getElementById('kerah-select').addEventListener('change', updateFormFields);
+        updateFormFields();
+
+        // Load stats
+        fetch('/api/total-revenue')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('total-orders').textContent = data.count;
+                document.getElementById('total-revenue').textContent = 'Rp ' + new Intl.NumberFormat('id-ID').format(data.total);
+                document.getElementById('completed-orders').textContent = data.completed > 0 ? new Intl.NumberFormat('id-ID').format(data.completed) : '0';
+            });
+    </script>
+</body>
+</html>
